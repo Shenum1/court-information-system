@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useMemo } from 'react'
+import { Suspense, useEffect, useState, useMemo } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import AppLayout from '@/components/layout/AppLayout'
@@ -20,7 +20,7 @@ interface Filters {
   category: ServiceCategory | ''
 }
 
-export default function TicketsPage() {
+function TicketsPageContent() {
   const searchParams = useSearchParams()
   const [tickets, setTickets] = useState<Ticket[]>([])
   const [loading, setLoading] = useState(true)
@@ -99,5 +99,19 @@ export default function TicketsPage() {
         </CardBody>
       </Card>
     </AppLayout>
+  )
+}
+
+export default function TicketsPage() {
+  return (
+    <Suspense fallback={
+      <AppLayout>
+        <div className="py-16 flex justify-center">
+          <LoadingSpinner size="lg" text="Loading tickets..." />
+        </div>
+      </AppLayout>
+    }>
+      <TicketsPageContent />
+    </Suspense>
   )
 }

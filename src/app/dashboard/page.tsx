@@ -83,10 +83,10 @@ export default function DashboardPage() {
         <div className="space-y-8 animate-fade-in">
           {/* Stats Grid */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <StatCard label="Total Tickets" value={stats.total} icon={Ticket} color="navy" />
-            <StatCard label="Open" value={stats.open} icon={AlertCircle} color="blue" />
-            <StatCard label="In Progress" value={stats.in_progress} icon={Clock} color="amber" />
-            <StatCard label="Resolved" value={stats.resolved} icon={CheckCircle} color="green" />
+            <StatCard label="Total Tickets" value={stats.total} icon={Ticket} color="gold" />
+	<StatCard label="Open" value={stats.open} icon={AlertCircle} color="blue" />
+	<StatCard label="In Progress" value={stats.in_progress} icon={Clock} color="amber" />
+	<StatCard label="Resolved" value={stats.resolved} icon={CheckCircle} color="green" />
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6">

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import AppLayout from '@/components/layout/AppLayout'
@@ -53,12 +53,7 @@ export default function TicketDetailPage() {
 
   const canManage = profile?.role === 'admin' || profile?.role === 'it_staff'
 
-  useEffect(() => {
-    fetchTicket()
-    if (canManage) fetchStaff()
-  }, [id])
-
-  const fetchTicket = async () => {
+  const fetchTicket = useCallback(async () => {
     try {
       const res = await fetch(`/api/tickets/${id}`)
       const json = await res.json()
@@ -71,13 +66,18 @@ export default function TicketDetailPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [id])
 
-  const fetchStaff = async () => {
+  const fetchStaff = useCallback(async () => {
     const res = await fetch('/api/staff')
     const json = await res.json()
     if (res.ok) setStaffList(json.data)
-  }
+  }, [])
+
+  useEffect(() => {
+    fetchTicket()
+    if (canManage) fetchStaff()
+  }, [canManage, fetchStaff, fetchTicket])
 
   const handleUpdate = async () => {
     if (!canManage) return

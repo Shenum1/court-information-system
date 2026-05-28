@@ -5,64 +5,28 @@ interface StatCardProps {
   label: string
   value: number | string
   icon: LucideIcon
-  color: 'blue' | 'amber' | 'green' | 'gray' | 'red' | 'navy'
-  trend?: string
+  color: 'blue' | 'amber' | 'green' | 'gray' | 'red' | 'gold'
 }
 
 const colorMap = {
-  blue: {
-    bg: 'bg-blue-50',
-    icon: 'bg-blue-100 text-blue-600',
-    value: 'text-blue-700',
-    border: 'border-blue-100',
-  },
-  amber: {
-    bg: 'bg-amber-50',
-    icon: 'bg-amber-100 text-amber-600',
-    value: 'text-amber-700',
-    border: 'border-amber-100',
-  },
-  green: {
-    bg: 'bg-green-50',
-    icon: 'bg-green-100 text-green-600',
-    value: 'text-green-700',
-    border: 'border-green-100',
-  },
-  gray: {
-    bg: 'bg-slate-50',
-    icon: 'bg-slate-100 text-slate-500',
-    value: 'text-slate-600',
-    border: 'border-slate-100',
-  },
-  red: {
-    bg: 'bg-red-50',
-    icon: 'bg-red-100 text-red-600',
-    value: 'text-red-700',
-    border: 'border-red-100',
-  },
-  navy: {
-    bg: 'bg-navy-50',
-    icon: 'bg-navy-100 text-navy-700',
-    value: 'text-navy-800',
-    border: 'border-navy-100',
-  },
+  blue:  { bg: 'bg-white', icon: 'bg-black text-gold-400',    value: 'text-black', border: 'border-neutral-200' },
+  amber: { bg: 'bg-white', icon: 'bg-black text-gold-400',    value: 'text-black', border: 'border-neutral-200' },
+  green: { bg: 'bg-white', icon: 'bg-black text-gold-400',    value: 'text-black', border: 'border-neutral-200' },
+  gray:  { bg: 'bg-white', icon: 'bg-neutral-100 text-neutral-500', value: 'text-neutral-600', border: 'border-neutral-200' },
+  red:   { bg: 'bg-white', icon: 'bg-black text-gold-400',    value: 'text-black', border: 'border-neutral-200' },
+  gold:  { bg: 'bg-black', icon: 'bg-gold-400 text-black',    value: 'text-white', border: 'border-neutral-800' },
 }
 
-export default function StatCard({ label, value, icon: Icon, color, trend }: StatCardProps) {
+export default function StatCard({ label, value, icon: Icon, color }: StatCardProps) {
   const colors = colorMap[color]
-
   return (
-    <div className={cn(
-      'rounded-xl border p-5 flex items-start gap-4 transition-all duration-200 hover:shadow-md',
-      colors.bg, colors.border
-    )}>
+    <div className={cn('rounded-xl border p-5 flex items-start gap-4 hover:shadow-md transition-all duration-200', colors.bg, colors.border)}>
       <div className={cn('w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0', colors.icon)}>
         <Icon className="w-5 h-5" />
       </div>
       <div>
-        <p className="text-slate-500 text-xs font-medium uppercase tracking-wide mb-1">{label}</p>
-        <p className={cn('text-3xl font-semibold', colors.value)}>{value}</p>
-        {trend && <p className="text-xs text-slate-400 mt-1">{trend}</p>}
+        <p className="text-neutral-500 text-xs font-medium uppercase tracking-wide mb-1">{label}</p>
+        <p className={cn('text-3xl font-bold', colors.value)}>{value}</p>
       </div>
     </div>
   )
